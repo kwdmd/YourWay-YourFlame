@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>YOUR WAY, YOUR FLAME · 나만의 버거 만들기</title>
+  <meta name="description" content="번부터 토핑까지 내 입맛대로 쌓은 버거를 MY FLAME CARD로 꾸며 모두의 게시판에 공유해 보세요.">
+  <link rel="icon" href="./assets/flame-mark.webp">
+  <link rel="preload" href="./assets/fonts/ONE-Mobile-POP.woff" as="font" crossorigin>
+  <link rel="preload" href="./assets/fonts/Pretendard-Bold.woff" as="font" crossorigin>
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/studio.css">
+  <script defer src="./js/burger.js"></script>
+  <script defer src="./js/card.js"></script>
+  <script defer src="./js/board.js"></script>
+  <script defer src="./assets/card-art.js"></script>
+  <script defer src="./js/studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="#build" aria-label="YOUR WAY, YOUR FLAME 버거 만들기"><img src="../images/outlined-logo.webp" width="483" height="363" alt="YOUR WAY, YOUR FLAME"></a>
+    <nav aria-label="캠페인 메뉴">
+      <a id="make-link" href="#build" aria-current="page">버거 만들기</a>
+      <a id="wall-link" href="#wall">모두의 게시판</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <ol class="progress" aria-label="버거 카드 만들기 순서">
+    <li aria-current="step"><span>1</span>재료 선택</li>
+    <li><span>2</span>카드 꾸미기</li>
+    <li><span>3</span>카드 완성</li>
+    <li><span>4</span>게시판</li>
+  </ol>
+  <section id="builder" class="step" aria-labelledby="build-title">
+    <h1 id="build-title" tabindex="-1" lang="en">Build your burger<span>.</span></h1>
+    <div class="workspace empty" id="workspace">
+      <canvas id="burger" width="1080" height="720" aria-label="아직 재료를 고르지 않은 버거" role="img"></canvas>
+      <p id="directions" aria-live="polite">먼저 번을 골라 주세요.</p>
+    </div>
+    <div class="picker">
+      <div id="kinds" role="group" aria-label="재료 종류"></div>
+      <div id="ingredients" role="group" aria-label="버거 재료"></div>
+    </div>
+    <div class="next-wrap">
+      <button class="primary" id="next" disabled>다음 단계</button>
+    </div>
+  </section>
+  <section id="editor" class="step" aria-labelledby="edit-title" hidden>
+    <h1 id="edit-title" tabindex="-1" lang="en">Make it yours<span>.</span></h1>
+    <div class="editing">
+      <canvas class="proof" id="proof" width="720" height="1080" role="img" aria-label="내 포토카드 미리보기"></canvas>
+      <div class="options">
+        <div class="label-row"><label for="title">버거 이름</label><small id="count">0 / 18</small></div>
+        <input id="title" maxlength="18" autocomplete="off" placeholder="나의 직화 버거" aria-describedby="count">
+        <fieldset><legend>카드 색상</legend><div id="colors" class="picks"></div></fieldset>
+        <fieldset><legend>스티커</legend><div id="stickers" class="picks"></div></fieldset>
+        <div class="actions"><button id="back" class="secondary">이전</button><button id="finish" class="primary">카드 완성</button></div>
+      </div>
+    </div>
+  </section>
+  <section id="complete" class="step" aria-labelledby="done-title" hidden>
+    <h1 id="done-title" tabindex="-1" lang="en">My Flame Card<span>.</span></h1>
+    <canvas class="proof" id="finished" width="720" height="1080" role="img" aria-label="완성된 카드"></canvas>
+    <div class="actions">
+      <button class="secondary" id="edit">다시 꾸미기</button>
+      <button class="secondary" id="download">PNG 저장</button>
+      <button class="primary" id="pin">게시판에 저장하기</button>
+    </div>
+    <p id="result" role="status">이 브라우저에 저장한 뒤 카드 링크를 공유할 수 있어요.</p>
+  </section>
+  <section id="board" class="step" aria-labelledby="wall-title" hidden>
+    <h1 id="wall-title" tabindex="-1" lang="en">Flame Wall<span>.</span></h1>
+    <div class="wall-head">
+      <h2>모두의 게시판</h2>
+      <button id="refresh">새로고침</button>
+    </div>
+    <p id="wall-status" role="status"></p>
+    <div id="cards" class="cards"></div>
+    <button id="more" class="secondary" hidden>카드 더 보기</button>
+  </section>
+  <p id="notice" role="alert"></p>
+</main>
+<footer>학생 캠페인 프로젝트</footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dialog-head"><h2 id="detail-title">카드 보기</h2><button id="close" aria-label="닫기">×</button></div>
+  <img id="detail-image" alt="버거 포토카드">
+  <p id="detail-recipe"></p>
+  <div class="actions"><a class="secondary" id="save-pinned" download="my-flame-card.png">PNG 저장</a><button class="primary" id="share">카드 링크 공유</button></div>
+  <p id="share-status" role="status"></p>
+  <input id="share-url" aria-label="카드 공유 링크" readonly hidden>
+</dialog>
+</body>
+</html>
