@@ -53,31 +53,6 @@ function track(){
  one('#progress').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/(document.documentElement.scrollHeight-innerHeight)))+')'
 }
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);track()
-const posterRow=one('.posters'),posters=all('[data-poster]')
-const descriptions=["붉은 선글라스와 새우 버거를 나란히 담았습니다. 옷을 고를 때처럼 주문할 때도 취향이 드러납니다.","‘STACK IT’과 ‘YOUR WAY’를 두 줄로 쌓았습니다. 문구를 따라 내려간 시선이 버거의 층으로 이어집니다.","서로 다른 버거를 든 세 친구를 한 프레임에 담아 각자의 취향과 함께 먹는 즐거움을 연결했습니다."]
-function displayPoster(i){
- if(posters[i].getAttribute('aria-pressed')==='true')return
- posters.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)))
- one('#poster-info').textContent=descriptions[i]
-}
-posters.forEach((btn,i)=>btn.addEventListener('click',()=>{
- displayPoster(i)
- if(posterRow.scrollWidth>posterRow.clientWidth){
-  const left=posterRow.scrollLeft+btn.getBoundingClientRect().left-posterRow.getBoundingClientRect().left
-  posterRow.scrollTo({left,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
- }
-}))
-// A horizontal swipe should select the same poster as tapping the image.
-let posterTimer
-posterRow.addEventListener('scroll',()=>{
- clearTimeout(posterTimer)
- posterTimer=setTimeout(()=>{
-  if(posterRow.scrollWidth<=posterRow.clientWidth)return
-  const row=posterRow.getBoundingClientRect()
-  const widths=posters.map(p=>{const r=p.getBoundingClientRect();return Math.min(row.right,r.right)-Math.max(row.left,r.left)})
-  displayPoster(widths.indexOf(Math.max(...widths)))
- },110)
-},{passive:true})
 const videos=all('video:not(.screens video)'),playing=new Set()
 function playVisible(video){
  preparePoster(video)
